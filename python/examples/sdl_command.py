@@ -50,10 +50,7 @@ def parse_args():
         type=float,
         default=0.0,
         metavar="DEG",
-        # Must be 0 for now — send_sdl rejects a non-zero center. Beam steering is not yet supported:
-        # in swept mode (hfov != 0) it is not yet implemented (a deferred feature), and in static-line
-        # mode it is temporarily blocked by firmware, which centers the mirror regardless.
-        help="Horizontal FOV center in degrees (must be 0 for now — steering not yet supported).",
+        help="Horizontal FOV center in degrees (-60.0 – 60.0; 0 = centered).",
     )
     parser.add_argument(
         "--frame-rate",
@@ -62,10 +59,7 @@ def parse_args():
         metavar="FPS",
         help="Frame rate in fps (1.0 – 20.0).",
     )
-    args = parser.parse_args()
-    if args.hfov_center != 0.0:
-        parser.error("--hfov-center must be 0 for now; steering is not yet supported")
-    return args
+    return parser.parse_args()
 
 
 def wait_for_heartbeat(client, timeout_sec=5.0):
@@ -95,8 +89,10 @@ def non_blocking_send_and_poll_example(client, cmd: SdlCommand) -> SdlStatus:
     Prefer send_sdl_blocking() for normal use; it sends the command and waits
     for confirmation. The send_sdl()/poll_sdl() APIs are non-blocking; keep this
     pattern for event loops that must poll SDL progress alongside frame processing.
-    send_sdl() applies a PointCloud request via the same transparent two-step as
-    the blocking path, so poll_sdl() must be driven to completion to confirm it.
+    send_sdl() applies a PointCloud request the same way the blocking path does
+    (live while streaming when only the field, the focus region or a line's
+    angle changes, otherwise the two-step via Idle), so poll_sdl() must be driven
+    to completion to confirm it.
     """
     status = client.send_sdl(cmd)
     if status != SdlStatus.Pending:

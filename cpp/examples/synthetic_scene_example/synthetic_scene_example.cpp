@@ -117,7 +117,7 @@ int main(int argc, char* argv[])
         const int64_t totalNs = i * framePeriodNs;
 
         VoyantFrame::SyntheticFrameDesc desc;
-        desc.source               = ProductId::SoftwareSimulator;
+        desc.simSource            = SimSource::Software;
         desc.timestampSeconds     = startSeconds + totalNs / 1000000000;
         desc.timestampNanoseconds = static_cast<int32_t>(totalNs % 1000000000);
         desc.frameIndex           = i;
