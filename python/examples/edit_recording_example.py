@@ -15,11 +15,7 @@ output recording plays back like the input with only its points changed. The
 input file is read-only throughout; the edits land in a new file.
 
 The same flow works on live frames from a CarbonClient — filter or annotate each
-frame as it arrives, then record it.
-
-Example usage:
-    python edit_recording_example.py --input recording.vynt --output edited.vynt
-    python edit_recording_example.py --input recording.vynt --output edited.vynt --max-range 25
+frame as it arrives, then record it (see "Editing frames" in the package README).
 """
 
 import argparse

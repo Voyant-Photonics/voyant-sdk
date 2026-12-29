@@ -12,12 +12,8 @@ replays like any sensor recording, identified by its "SIM-SW" device id.
 
 The scene here is deliberately simple — a wall of points on an equally spaced
 azimuth/elevation grid whose range drifts over time. Swap generate_wall() for
-your own generator (e.g. points sampled from a simulator scene) and keep the
+your own generator (e.g. points sampled from an Isaac Sim scene) and keep the
 rest of the loop as is.
-
-Example usage:
-    python synthetic_scene_example.py
-    python synthetic_scene_example.py --output my_scene.vynt --frames 250
 """
 
 import argparse
@@ -25,10 +21,10 @@ import math
 
 import numpy as np
 from voyant_api import (
-    ProductId,
     RecordStatus,
     SdlCommand,
     SdlState,
+    SimSource,
     VoyantFrame,
     VoyantRecorder,
     init_voyant_logging,
@@ -105,7 +101,7 @@ def main():
             total_ns = i * frame_period_ns
             frame = VoyantFrame.synthetic(
                 generate_wall(i),
-                source=ProductId.SoftwareSimulator,
+                sim_source=SimSource.Software,
                 timestamp_seconds=start_seconds + total_ns // 1_000_000_000,
                 timestamp_nanoseconds=total_ns % 1_000_000_000,
                 frame_index=i,

@@ -37,8 +37,7 @@ def parse_args():
         type=str,
         metavar="PATH",
         help=(
-            "Path to a JSON device config (e.g. config/device_config.json "
-            "with your sensor interface_addr). "
+            "Path to JSON config file. "
             "If omitted, default CarbonConfig values are used."
         ),
     )
